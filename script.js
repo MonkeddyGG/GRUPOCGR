@@ -7,11 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollProgress = document.getElementById('scroll-progress');
 
     window.addEventListener('scroll', () => {
-        // Header Transparente -> Sólido
         if (window.scrollY > 50) header.classList.add('scrolled');
         else header.classList.remove('scrolled');
 
-        // Barra de progreso (Reading indicator)
         const scrollTop = window.scrollY;
         const docHeight = document.body.scrollHeight - window.innerHeight;
         const scrollPercent = (scrollTop / docHeight) * 100;
@@ -32,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const icon = hamburger.querySelector('i');
         icon.classList.toggle('fa-bars');
         icon.classList.toggle('fa-xmark');
-        // Prevenir scroll en body cuando el menú está abierto
         document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
     }
 
@@ -47,12 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ===================================================
        3. DARK/LIGHT MODE TOGGLE (LocalStorage)
-       Manejo avanzado de la paleta y los iconos
     =================================================== */
     const themeToggle = document.getElementById('theme-toggle');
     const currentTheme = localStorage.getItem('theme');
 
-    // Función para renderizar el icono correcto
     const updateIcon = (theme) => {
         if (theme === 'dark') {
             themeToggle.innerHTML = '<i class="fas fa-sun" style="color: #fbbf24;"></i>';
@@ -61,12 +56,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Inicializar con la preferencia guardada o el default (light)
     if (currentTheme) {
         document.documentElement.setAttribute('data-theme', currentTheme);
         updateIcon(currentTheme);
     } else {
-        // Opcional: Detectar la preferencia del sistema operativo del usuario
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             document.documentElement.setAttribute('data-theme', 'dark');
             updateIcon('dark');
@@ -87,9 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ===================================================
-       4. TYPEWRITER EFFECT (Efecto Máquina de Escribir)
+       4. TYPEWRITER EFFECT
+       Actualizado con los servicios de CGR
     =================================================== */
-    const words = ["Obra Civil.", "Remodelaciones.", "Proyectos 3D.", "Tu Visión."];
+    const words = ["Obra Civil.", "Remodelaciones.", "Mantenimiento.", "Soluciones Integrales."];
     let wordIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -111,21 +105,21 @@ document.addEventListener('DOMContentLoaded', () => {
         let typeSpeed = isDeleting ? 40 : 120;
 
         if (!isDeleting && charIndex === currentWord.length) {
-            typeSpeed = 2500; // Pausa para leer la palabra completa
+            typeSpeed = 2500;
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             wordIndex = (wordIndex + 1) % words.length;
-            typeSpeed = 600; // Pausa antes de escribir la siguiente palabra
+            typeSpeed = 600;
         }
 
         setTimeout(typeEffect, typeSpeed);
     }
 
-    setTimeout(typeEffect, 1000); // Retraso de inicio
+    setTimeout(typeEffect, 1000);
 
     /* ===================================================
-       5. CONTADORES ANIMADOS (Intersection Observer)
+       5. CONTADORES ANIMADOS
     =================================================== */
     const counters = document.querySelectorAll('.counter');
     let countersStarted = false;
@@ -133,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function startCounters() {
         counters.forEach(counter => {
             const target = +counter.getAttribute('data-target');
-            const increment = target / 100; // Ajusta velocidad aquí (mayor num = más lento)
+            const increment = target / 100;
 
             function updateCount() {
                 const count = +counter.innerText;
@@ -141,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     counter.innerText = Math.ceil(count + increment);
                     setTimeout(updateCount, 25);
                 } else {
-                    counter.innerText = target + (target > 50 ? "+" : ""); // Añade un '+' al final a los números altos
+                    counter.innerText = target + (target > 50 ? "+" : "");
                 }
             }
             updateCount();
@@ -149,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ===================================================
-       6. SCROLL REVEAL (Entradas suaves al hacer scroll)
+       6. SCROLL REVEAL
     =================================================== */
     const revealElements = document.querySelectorAll('.reveal');
 
@@ -158,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
 
-                // Si la sección revelada son los stats, dispara el contador
                 if (entry.target.id === 'stats' && !countersStarted) {
                     startCounters();
                     countersStarted = true;
@@ -166,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.15 }); // 15% del elemento visible para disparar la animación
+    }, { threshold: 0.15 });
 
     revealElements.forEach(el => revealObserver.observe(el));
 
@@ -199,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ===================================================
-       8. TESTIMONIALS SLIDER (Carrusel Personalizado)
+       8. TESTIMONIALS SLIDER
     =================================================== */
     const track = document.getElementById('testimonial-track');
     const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
@@ -208,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let slideInterval;
 
     if (track && slides.length > 0) {
-        // Crear Píldoras (dots) dinámicamente
         slides.forEach((_, index) => {
             const dot = document.createElement('div');
             dot.classList.add('dot');
@@ -227,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
             slides[index].classList.add('active');
             dots[index].classList.add('active');
             currentSlide = index;
-            resetInterval(); // Reinicia el timer al interactuar
+            resetInterval();
         }
 
         function nextSlide() {
@@ -237,14 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function resetInterval() {
             clearInterval(slideInterval);
-            slideInterval = setInterval(nextSlide, 6000); // 6 Segundos por slide
+            slideInterval = setInterval(nextSlide, 6000);
         }
 
         resetInterval();
     }
 
     /* ===================================================
-       9. FAQ ACORDEÓN (Preguntas frecuentes)
+       9. FAQ ACORDEÓN
     =================================================== */
     const faqQuestions = document.querySelectorAll('.faq-question');
 
@@ -253,16 +245,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const activeQuestion = document.querySelector('.faq-question.active');
             const answer = question.nextElementSibling;
 
-            // Si hay otro abierto, lo cierra suavemente
             if (activeQuestion && activeQuestion !== question) {
                 activeQuestion.classList.remove('active');
                 activeQuestion.nextElementSibling.style.maxHeight = null;
             }
 
-            // Alternar el estado actual
             question.classList.toggle('active');
             if (question.classList.contains('active')) {
-                answer.style.maxHeight = answer.scrollHeight + "px"; // Expande basado en contenido
+                answer.style.maxHeight = answer.scrollHeight + "px";
             } else {
                 answer.style.maxHeight = null;
             }
@@ -282,7 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const servicio = document.getElementById('servicio').value;
             const mensaje = document.getElementById('mensaje').value;
 
-            // Botón Loading UI Feedback
             const btn = formCotizacion.querySelector('button');
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Procesando...';
@@ -291,10 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             setTimeout(() => {
                 const text = `*SOLICITUD DE COTIZACIÓN - WEB CGR*%0A%0A*👤 Cliente:* ${nombre}%0A*📞 Tel:* ${telefono}%0A*🏗️ Servicio:* ${servicio}%0A*📋 Detalles:* ${mensaje}`;
-                // Lanza WhatsApp
-                window.open(`https://wa.me/5212216559132?text=${text}`, '_blank');
+                window.open(`https://wa.me/529512517490?text=${text}`, '_blank');
 
-                // Restaura botón
                 btn.innerHTML = originalText;
                 btn.style.opacity = '1';
                 btn.disabled = false;

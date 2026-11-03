@@ -7,9 +7,8 @@
     <title>GRUPO CGR | Excelencia en Construcción y Remodelación</title>
     <!-- Iconos FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Fuentes de Google -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&family=Open+Sans:wght@300;400;600&display=swap"
+    <!-- Fuentes de Google: Raleway y Lato en grosores finos -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Raleway:wght@300;400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -22,12 +21,11 @@
     <!-- Header -->
     <header class="header" id="header">
         <div class="nav-container">
-            <!-- LOGO HEADER: Solo cambia el 'src' por la ruta de tu logo -->
             <a href="#inicio" class="logo">
-                <img src="./assets/logo-grupocgr.png" alt="Logo Grupo CGR" class="logo-img" id="header-logo">
+                <img src="./assets/logogrupocgr.webp" alt="Logo Grupo CGR" class="logo-img" id="header-logo">
                 <div class="logo-text">
                     <span class="logo-title">GRUPO CGR</span>
-                    <span class="logo-subtitle">CONSTRUCCIONES</span>
+                    <span class="logo-subtitle">CONSTRUCCIONES CIVILES</span>
                 </div>
             </a>
 
@@ -43,7 +41,7 @@
                             <i class="fas fa-moon"></i>
                         </button>
                     </li>
-                    <li><a href="#cotizacion" class="btn btn-header nav-link-btn">Cotizar Gratis</a></li>
+                    <li><a href="https://wa.me/2216559132" class="btn btn-header nav-link-btn">Cotizar Gratis</a></li>
                 </ul>
             </nav>
 
@@ -55,38 +53,78 @@
     <section id="inicio" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content reveal">
-            <span class="badge"><i class="fas fa-medal"></i> Construcción Premium en Puebla</span>
-            <h1>Diseñamos y construimos: <br> <span class="typewriter" id="typewriter"></span><span
-                    class="cursor">|</span></h1>
-            <p>Fusionamos ingeniería de precisión, arquitectura vanguardista y ejecución impecable para crear espacios
-                excepcionales. Seguridad y calidad en cada proyecto.</p>
+            <span class="badge"><i class="fas fa-hard-hat"></i> Construimos soluciones, creamos valor</span>
+            <h1>Expertos en: <br> <span class="typewriter" id="typewriter"></span><span class="cursor">|</span></h1>
+            <p>Ofrecemos soluciones integrales para proyectos de mejora y transformación de espacios, combinando obra
+                civil, acabados y mantenimiento con atención personalizada.</p>
             <div class="hero-buttons">
-                <a href="#cotizacion" class="btn btn-primary"><i class="fas fa-project-diagram"></i> Iniciar
+                <a href="https://wa.me/2216559132" class="btn btn-primary"><i class="fas fa-project-diagram"></i>
+                    Iniciar
                     Proyecto</a>
                 <a href="#galeria" class="btn btn-outline"><i class="fas fa-images"></i> Ver Portafolio</a>
             </div>
         </div>
-        <a href="#stats" class="scroll-down-btn"><i class="fas fa-chevron-down"></i></a>
+        <a href="#nosotros" class="scroll-down-btn"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Nueva Sección: Nosotros / Historia -->
+    <section id="nosotros" class="about section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h4 class="section-subtitle">Nuestra Historia</h4>
+                <h2 class="section-title">Soluciones con profesionalismo y transparencia</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>¿Cómo empezamos?</h3>
+                    <p>Grupo CGR nació de la visión emprendedora de su fundador, quien durante su formación como
+                        ingeniero civil identificó la oportunidad de ofrecer servicios de calidad a precios justos y con
+                        una atención más cercana al cliente.</p>
+                    <p>Somos un equipo multidisciplinario de ingenieros y arquitectos que combina más de 25 años de
+                        trayectoria con el talento de nuevas generaciones, incorporando tecnologías y métodos actuales
+                        de construcción.</p>
+
+                    <h3 class="mt-4">¿Por qué elegirnos?</h3>
+                    <p>Uno de nuestros principales diferenciadores es la <strong>supervisión directa de los
+                            trabajos</strong>. No dependemos de subcontrataciones; contamos con personal responsable en
+                        obra para verificar la correcta ejecución, coordinar al equipo y cuidar los bienes del cliente
+                        en todo momento.</p>
+                </div>
+                <div class="about-features reveal">
+                    <div class="feature-card">
+                        <i class="fas fa-search-dollar"></i>
+                        <h4>Visitas y cotizaciones sin costo</h4>
+                        <p>Evaluamos tu proyecto de forma transparente y sin compromisos.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h4>Comunicación constante</h4>
+                        <p>Seguimiento detallado durante todas las etapas del proyecto.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h4>Control total de calidad</h4>
+                        <p>Trabajos realizados y supervisados directamente por nuestro equipo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Stats Bar -->
     <section id="stats" class="stats-bar reveal">
         <div class="container stats-grid">
             <div class="stat-card">
-                <h3 class="counter" data-target="250">0</h3>
-                <p>Obras Entregadas</p>
+                <h3 class="counter" data-target="25">0</h3>
+                <p>Años de Experiencia Conjunta</p>
             </div>
             <div class="stat-card">
-                <h3 class="counter" data-target="15">0</h3>
-                <p>Años de Prestigio</p>
+                <h3 class="counter" data-target="100">0</h3>
+                <p>% Supervisión Directa</p>
             </div>
             <div class="stat-card">
                 <h3 class="counter" data-target="100">0</h3>
                 <p>% Satisfacción</p>
-            </div>
-            <div class="stat-card">
-                <h3 class="counter" data-target="50">0</h3>
-                <p>Expertos en Campo</p>
             </div>
         </div>
     </section>
@@ -100,28 +138,28 @@
             </div>
             <div class="services-grid">
                 <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-helmet-safety"></i></div>
+                    <div class="icon-box"><i class="fas fa-building"></i></div>
                     <h3>Obra Civil</h3>
-                    <p>Desarrollo estructural sólido y cimentaciones seguras para proyectos residenciales y comerciales
-                        de alto impacto, cumpliendo estrictas normas de seguridad.</p>
+                    <p>Construcción de vivienda, edificios, naves industriales, urbanización, infraestructura y
+                        dirección de obra.</p>
                 </div>
                 <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-hammer"></i></div>
-                    <h3>Remodelación</h3>
-                    <p>Modernizamos espacios con diseños vanguardistas, maximizando la plusvalía, estética y
-                        funcionalidad integral de tu inmueble.</p>
+                    <div class="icon-box"><i class="fas fa-tools"></i></div>
+                    <h3>Remodelaciones</h3>
+                    <p>Adecuación de espacios, locales comerciales, restaurantes, oficinas y modernización de imagen
+                        arquitectónica.</p>
                 </div>
                 <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-drafting-compass"></i></div>
-                    <h3>Arquitectura 3D</h3>
-                    <p>Visualiza tu proyecto antes de invertir. Creamos renders fotorrealistas y recorridos virtuales
-                        para garantizar tu entera satisfacción.</p>
+                    <div class="icon-box"><i class="fas fa-home"></i></div>
+                    <h3>Mantenimiento Residencial</h3>
+                    <p>Impermeabilización, pintura, instalaciones eléctricas/hidráulicas, carpintería, herrería y
+                        jardinería.</p>
                 </div>
                 <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-paint-roller"></i></div>
-                    <h3>Acabados Premium</h3>
-                    <p>La diferencia está en los detalles. Expertos en instalación de pisos de lujo, plafones
-                        decorativos, pintura arquitectónica y carpintería fina.</p>
+                    <div class="icon-box"><i class="fas fa-city"></i></div>
+                    <h3>Mantenimiento Comercial</h3>
+                    <p>Atención a centros comerciales, oficinas, escuelas y naves industriales con servicios preventivos
+                        y correctivos.</p>
                 </div>
             </div>
         </div>
@@ -131,37 +169,38 @@
     <section id="galeria" class="gallery section-padding">
         <div class="container">
             <div class="section-header reveal">
-                <h4 class="section-subtitle">Nuestro Legado Visial</h4>
+                <h4 class="section-subtitle">Nuestro Legado Visual</h4>
                 <h2 class="section-title">Portafolio de Excelencia</h2>
             </div>
             <div class="filter-buttons reveal">
                 <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="obra">Estructuras</button>
-                <button class="filter-btn" data-filter="interiores">Interiores</button>
+                <button class="filter-btn" data-filter="obra">Obra Civil</button>
+                <button class="filter-btn" data-filter="remodelacion">Remodelaciones</button>
+                <button class="filter-btn" data-filter="mantenimiento">Mantenimiento</button>
             </div>
             <div class="gallery-grid">
-                <div class="gallery-item reveal" data-category="interiores">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
-                        alt="Interior">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-search-plus"></i>
-                        <span>Residencia Minimalista</span>
-                    </div>
-                </div>
                 <div class="gallery-item reveal" data-category="obra">
                     <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80"
                         alt="Estructura">
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus"></i>
-                        <span>Cimentación Comercial</span>
+                        <span>Edificios y Naves</span>
                     </div>
                 </div>
-                <div class="gallery-item reveal" data-category="interiores">
+                <div class="gallery-item reveal" data-category="remodelacion">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+                        alt="Interior">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <span>Adecuación Comercial</span>
+                    </div>
+                </div>
+                <div class="gallery-item reveal" data-category="mantenimiento">
                     <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
                         alt="Acabados">
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus"></i>
-                        <span>Acabados de Lujo</span>
+                        <span>Mantenimiento Residencial</span>
                     </div>
                 </div>
             </div>
@@ -179,24 +218,17 @@
                 <div class="testimonial-track" id="testimonial-track">
                     <div class="testimonial-slide active">
                         <i class="fas fa-quote-left quote-icon"></i>
-                        <p>"El equipo de CGR transformó nuestra casa por completo. Cumplieron con el tiempo exacto y el
-                            presupuesto estipulado. Calidad incuestionable."</p>
-                        <h4>Ing. Roberto Martínez</h4>
-                        <span>Proyecto Residencial en Angelópolis</span>
+                        <p>"El equipo de CGR transformó nuestra casa por completo. Nos dio mucha tranquilidad saber que
+                            supervisaban directamente a los trabajadores cuidando nuestros bienes."</p>
+                        <h4>Familia Martínez</h4>
+                        <span>Mantenimiento Residencial</span>
                     </div>
                     <div class="testimonial-slide">
                         <i class="fas fa-quote-left quote-icon"></i>
-                        <p>"Excelente atención al detalle en la obra civil de nuestras nuevas oficinas corporativas.
-                            Fueron sumamente profesionales y limpios durante todo el proceso."</p>
+                        <p>"Atención sumamente profesional. Las visitas sin costo nos ayudaron a tener un presupuesto
+                            claro y la comunicación fue constante en toda la adecuación del local."</p>
                         <h4>Lic. Laura Gómez</h4>
-                        <span>Gerente de Operaciones Comerciales</span>
-                    </div>
-                    <div class="testimonial-slide">
-                        <i class="fas fa-quote-left quote-icon"></i>
-                        <p>"Los recorridos en 3D me ayudaron a tomar decisiones clave antes de gastar en materiales. El
-                            resultado físico superó lo que vi en pantalla."</p>
-                        <h4>Carlos Ruiz</h4>
-                        <span>Inversionista Inmobiliario</span>
+                        <span>Adecuación Comercial</span>
                     </div>
                 </div>
                 <div class="slider-dots" id="slider-dots"></div>
@@ -217,26 +249,26 @@
                             class="fas fa-chevron-down"></i></button>
                     <div class="faq-answer">
                         <p>No. Entendemos la importancia de planear correctamente, por ello nuestras visitas técnicas de
-                            evaluación y la elaboración de cotizaciones preliminares son 100% gratuitas y sin ningún
-                            compromiso de compra.</p>
+                            evaluación y la elaboración de cotizaciones son 100% gratuitas y sin compromiso de compra.
+                        </p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">¿Cuánto tiempo tardan en iniciar los trabajos de obra? <i
+                    <button class="faq-question">¿Subcontratan personal para los proyectos? <i
                             class="fas fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>Depende de la magnitud y complejidad del proyecto, pero en términos generales, una vez
-                            firmado el contrato legal y entregado el anticipo correspondiente, movilizamos al equipo en
-                            un lapso de 3 a 7 días hábiles.</p>
+                        <p>No. Los trabajos son realizados y supervisados directamente por el equipo multidisciplinario
+                            de Grupo CGR. Esto nos permite mantener un mayor control sobre la calidad y los tiempos de
+                            entrega.</p>
                     </div>
                 </div>
                 <div class="faq-item">
-                    <button class="faq-question">¿Se encargan de la gestión de permisos de construcción? <i
+                    <button class="faq-question">¿Qué tipo de clientes atienden? <i
                             class="fas fa-chevron-down"></i></button>
                     <div class="faq-answer">
-                        <p>Así es, contamos con un área jurídica y gestores especializados que se pueden encargar de
-                            todos los trámites, licencias, uso de suelo y alineamientos ante las dependencias
-                            municipales pertinentes.</p>
+                        <p>Atendemos clientes residenciales (propietarios y administradores) que requieren mantenimiento
+                            o construcción, así como negocios y empresas que necesitan adecuaciones en sus
+                            instalaciones.</p>
                     </div>
                 </div>
             </div>
@@ -247,18 +279,40 @@
     <section id="cotizacion" class="quote section-padding">
         <div class="container quote-container reveal">
             <div class="quote-info">
-                <h2>Hagamos realidad tu visión arquitectónica</h2>
-                <p>Déjanos tus datos. Un ingeniero residente analizará tu solicitud y se pondrá en contacto contigo para
-                    agendar una visita técnica gratuita.</p>
+                <h2>Hagamos realidad tu visión</h2>
+                <p>Déjanos tus datos. Nuestro equipo analizará tu solicitud y se pondrá en contacto contigo para agendar
+                    una visita técnica gratuita.</p>
                 <div class="contact-cards">
-                    <div class="c-card">
+                    <!-- Tarjeta de WhatsApp -->
+                    <a href="https://wa.me/522216559132" target="_blank" class="c-card">
                         <i class="fab fa-whatsapp"></i>
-                        <div><span>Asesoría Directa (WhatsApp)</span><strong>+52 1 221 655 9132</strong></div>
-                    </div>
-                    <div class="c-card">
+                        <div><span>Asesoría Directa (WhatsApp)</span><strong>22 1655 9132</strong></div>
+                    </a>
+
+                    <!-- Tarjeta de Instagram -->
+                    <a href="https://www.instagram.com/constructora.cgr" target="_blank" class="c-card">
+                        <i class="fab fa-instagram"></i>
+                        <div><span>Síguenos en Instagram</span><strong>@constructora.cgr</strong></div>
+                    </a>
+
+                    <!-- Tarjeta de Facebook -->
+                    <a href="https://www.facebook.com/search/top?q=Constructora%20Grupo%20CGR" target="_blank"
+                        class="c-card">
+                        <i class="fab fa-facebook"></i>
+                        <div><span>Síguenos en Facebook</span><strong>Constructora Grupo CGR</strong></div>
+                    </a>
+
+                    <!-- Tarjeta de TikTok -->
+                    <a href="https://www.tiktok.com/@constructora.cgr" target="_blank" class="c-card">
+                        <i class="fab fa-tiktok"></i>
+                        <div><span>Síguenos en TikTok</span><strong>@constructora.cgr</strong></div>
+                    </a>
+
+                    <!-- Tarjeta de Correo (Abre la app de correo por defecto) -->
+                    <a href="mailto:grupocgr_cc@hotmail.com" class="c-card">
                         <i class="fas fa-envelope"></i>
-                        <div><span>Atención Corporativa</span><strong>contacto@grupocgr.com</strong></div>
-                    </div>
+                        <div><span>Nuestro Correo</span><strong>grupocgr_cc@hotmail.com</strong></div>
+                    </a>
                 </div>
             </div>
             <form class="quote-form" id="form-cotizacion">
@@ -276,16 +330,16 @@
                     <label for="servicio">Servicio de Interés</label>
                     <select id="servicio" required>
                         <option value="" disabled selected>Selecciona un área de servicio...</option>
-                        <option value="Obra Civil">Obra Civil y Cimentación</option>
-                        <option value="Remodelación">Remodelación de Espacios</option>
-                        <option value="Proyecto 3D">Proyecto Arquitectónico / 3D</option>
-                        <option value="Acabados">Instalación de Acabados Premium</option>
+                        <option value="Obra Civil">Obra Civil / Edificación</option>
+                        <option value="Remodelación">Remodelaciones / Adecuaciones</option>
+                        <option value="Mantenimiento Residencial">Mantenimiento Residencial</option>
+                        <option value="Mantenimiento Comercial">Mantenimiento Comercial</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="mensaje">Detalles del Proyecto</label>
                     <textarea id="mensaje" rows="4"
-                        placeholder="Describe brevemente metros cuadrados, tipo de obra, ubicación o dudas generales..."
+                        placeholder="Describe brevemente el tipo de obra, ubicación o dudas generales..."
                         required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Enviar Solicitud <i
@@ -298,35 +352,41 @@
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <!-- LOGO FOOTER: Cambia el 'src' por la ruta de tu logo (recomendable versión en blanco/monocromática) -->
                 <div class="logo">
-                    <img src="./assets/logo-grupocgr.png" alt="Logo Grupo CGR" class="logo-img">
+                    <img src="./assets/logogrupocgr.webp" alt="Logo Grupo CGR" class="logo-img">
                     <div class="logo-text">
-                        <span class="logo-title">GRUPO CGR</span>
+                        <span class="logo-title" style="font-weight: 400;">GRUPO CGR</span>
                     </div>
                 </div>
-                <p>Transformando el horizonte urbano con innovación, ética profesional y solidez estructural garantizada
-                    en cada obra y proyecto.</p>
+                <p>Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados y mantenimiento
+                    con atención personalizada.</p>
                 <div class="social-icons">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61583666262132" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/constructora.cgr?fbclid=IwY2xjawVW6dBleHRuA2FlbQIxMABwZG9mAWJyaWQRMVUwZ0Q2cWNMWEZrTmJDbGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf7bJI6s70PNrSeuENiq2QVKSAzBUtjEKOkRExVrSTdNtsPS1u3nWBXOYEX1M_aem_SfaN_Km7H5z5SYl_HI5D3g"
+                        aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@constructora.cgr?_r=1&_t=ZS-99CDimFGxLZ&fbclid=IwY2xjawVW6g5leHRuA2FlbQIxMABwZG9mAWJyaWQRMVUwZ0Q2cWNMWEZrTmJDbGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfDbqRZ1eZvRgny_1MZ6-tqn4WSsF7Qq5AKdKkrdmXCWMYazfwIB5A7kRaJjM_aem_HyszeHXNmm2D5f1F1jSy3A"
+                        aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="mailto:grupocgr_cc@hotmail.com" aria-label="Correo Electrónico"><i
+                            class="fas fa-envelope"></i></a>
                 </div>
             </div>
             <div class="footer-links">
                 <h4>Accesos Directos</h4>
                 <ul>
                     <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#nosotros">Perfil Corporativo</a></li>
-                    <li><a href="#servicios">Servicios y Especialidades</a></li>
-                    <li><a href="#galeria">Catálogo de Proyectos</a></li>
+                    <li><a href="#nosotros">Nuestra Historia</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#galeria">Portafolio</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Información de Contacto</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Puebla City, México</p>
-                <p><i class="fas fa-phone"></i> (951) 251-7490</p>
-                <p><i class="fas fa-clock"></i> Lun - Sáb: 8:00 AM - 6:00 PM</p>
+                <p><i class="fas fa-phone"></i> 22 1655 9132</p>
+                <p><i class="fab fa-instagram"></i> @constructora.cgr</p>
+                <p><i class="fab fa-facebook"></i> Constructora Grupo CGR</p>
+                <p><i class="fab fa-tiktok"></i> @constructora.cgr</p>
+                <p><i class="fas fa-envelope"></i> grupocgr_cc@hotmail.com</p>
             </div>
         </div>
         <div class="footer-bottom">

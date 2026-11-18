@@ -5,6 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GRUPO CGR | Excelencia en Construcción y Remodelación</title>
+
+    <!-- Vista previa en WhatsApp, Facebook, Instagram y redes -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="GRUPO CGR Construcciones Civiles">
+    <meta property="og:title" content="GRUPO CGR | Construcciones Civiles y Remodelación">
+    <meta property="og:description"
+        content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados y mantenimiento con atención personalizada.">
+    <meta property="og:url" content="https://grupocgr.vercel.app/">
+    <meta property="og:image" content="https://grupocgr.vercel.app/assets/og-logo-cgr.jpeg">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Respaldo para X (Twitter) y otras apps -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GRUPO CGR | Construcciones Civiles y Remodelación">
+    <meta name="twitter:description"
+        content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados y mantenimiento con atención personalizada.">
+    <meta name="twitter:image" content="https://TU-PROYECTO.vercel.app/assets/og-logo-cgr.jpeg">
+
     <!-- Iconos FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Fuentes de Google: Raleway y Lato en grosores finos -->
@@ -41,7 +62,8 @@
                             <i class="fas fa-moon"></i>
                         </button>
                     </li>
-                    <li><a href="https://wa.me/2216559132" class="btn btn-header nav-link-btn">Cotizar Gratis</a></li>
+                    <li><a href="https://wa.me/522216559132" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-header nav-link-btn">Cotizar Gratis</a></li>
                 </ul>
             </nav>
 
@@ -51,23 +73,33 @@
 
     <!-- Hero Section -->
     <section id="inicio" class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('./assets/proyecto-background1.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./assets/proyecto-background2.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./assets/proyecto-background3.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./assets/proyecto-background4.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./assets/proyecto-background5.jpg');"></div>
+            <div class="hero-slide" style="background-image: url('./assets/proyecto-background6.jpg');"></div>
+        </div>
+
         <div class="hero-overlay"></div>
         <div class="hero-content reveal">
-            <span class="badge"><i class="fas fa-hard-hat"></i> Construimos soluciones, creamos valor</span>
+            <span class="badge"><i class="fas fa-hard-hat"></i> Excelencia en cada proyecto, confianza en cada
+                resultado</span>
             <h1>Expertos en: <br> <span class="typewriter" id="typewriter"></span><span class="cursor">|</span></h1>
             <p>Ofrecemos soluciones integrales para proyectos de mejora y transformación de espacios, combinando obra
                 civil, acabados y mantenimiento con atención personalizada.</p>
             <div class="hero-buttons">
-                <a href="https://wa.me/2216559132" class="btn btn-primary"><i class="fas fa-project-diagram"></i>
-                    Iniciar
-                    Proyecto</a>
+                <a href="https://wa.me/522216559132" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-primary"><i class="fas fa-project-diagram"></i> Iniciar Proyecto</a>
                 <a href="#galeria" class="btn btn-outline"><i class="fas fa-images"></i> Ver Portafolio</a>
             </div>
         </div>
-        <a href="#nosotros" class="scroll-down-btn"><i class="fas fa-chevron-down"></i></a>
+        <a href="#nosotros" class="scroll-down-btn" aria-label="Bajar a Nosotros"><i
+                class="fas fa-chevron-down"></i></a>
     </section>
 
-    <!-- Nueva Sección: Nosotros / Historia -->
+    <!-- Sección: Nosotros / Historia -->
     <section id="nosotros" class="about section-padding">
         <div class="container">
             <div class="section-header reveal">
@@ -111,55 +143,176 @@
         </div>
     </section>
 
-    <!-- Stats Bar -->
-    <section id="stats" class="stats-bar reveal">
-        <div class="container stats-grid">
-            <div class="stat-card">
-                <h3 class="counter" data-target="25">0</h3>
-                <p>Años de Experiencia Conjunta</p>
+    <!-- Sección: Misión, Visión y Valores (Acordeón Interactivo) -->
+    <section id="filosofia" class="mvv section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h4 class="section-subtitle">Nuestra Filosofía</h4>
+                <h2 class="section-title">Los pilares que nos definen</h2>
             </div>
-            <div class="stat-card">
-                <h3 class="counter" data-target="100">0</h3>
-                <p>% Supervisión Directa</p>
-            </div>
-            <div class="stat-card">
-                <h3 class="counter" data-target="100">0</h3>
-                <p>% Satisfacción</p>
+
+            <div class="mvv-accordion reveal">
+                <!-- Misión -->
+                <div class="mvv-item">
+                    <div class="mvv-header">
+                        <img src="./assets/grupocgr_mision.png" alt="Misión" class="mvv-bg">
+                        <div class="mvv-overlay">
+                            <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                            <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="mvv-content">
+                        <div class="mvv-inner">
+                            <p>Brindar soluciones integrales de construcción, remodelación y mantenimiento residencial
+                                y comercial, ofreciendo servicios de calidad mediante personal capacitado, atención
+                                personalizada y precios justos, comprometidos con la satisfacción y confianza de
+                                nuestros clientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visión -->
+                <div class="mvv-item">
+                    <div class="mvv-header">
+                        <img src="./assets/grupocgr_vision.png" alt="Visión" class="mvv-bg">
+                        <div class="mvv-overlay">
+                            <h3><i class="fas fa-eye"></i> Visión</h3>
+                            <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="mvv-content">
+                        <div class="mvv-inner">
+                            <p>Consolidarnos como una empresa referente en Puebla y expandir nuestra presencia a nivel
+                                regional y nacional, distinguiéndonos por la calidad de nuestros trabajos,
+                                profesionalismo, innovación y compromiso con cada proyecto, construyendo relaciones
+                                duraderas con nuestros clientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valores -->
+                <div class="mvv-item">
+                    <div class="mvv-header">
+                        <img src="./assets/grupocgr_valores.jpeg" alt="Valores" class="mvv-bg">
+                        <div class="mvv-overlay">
+                            <h3><i class="fas fa-gem"></i> Valores</h3>
+                            <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                    </div>
+                    <div class="mvv-content">
+                        <div class="mvv-inner">
+                            <ul class="valores-list">
+                                <li><strong>Calidad:</strong> Realizar cada proyecto con estándares altos de ejecución.
+                                </li>
+                                <li><strong>Compromiso:</strong> Cumplir con los acuerdos y objetivos establecidos.</li>
+                                <li><strong>Honestidad:</strong> Ofrecer cotizaciones transparentes y precios justos.
+                                </li>
+                                <li><strong>Responsabilidad:</strong> Cuidar los recursos y espacios de nuestros
+                                    clientes.</li>
+                                <li><strong>Profesionalismo:</strong> Trabajar con personal capacitado y supervisión
+                                    constante.</li>
+                                <li><strong>Confianza:</strong> Construir relaciones duraderas con nuestros clientes.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Servicios -->
+    <!-- Stats Bar (Carrusel Infinito) -->
+    <section id="stats" class="stats-bar reveal">
+        <div class="marquee-wrapper">
+            <div class="marquee-content" id="marquee-content">
+                <div class="stat-card">
+                    <h3 class="counter" data-target="25">0</h3>
+                    <p>Años de Experiencia Conjunta</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>% Supervisión Directa</p>
+                </div>
+                <div class="stat-card">
+                    <h3 class="counter" data-target="100">0</h3>
+                    <p>% Satisfacción Total</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios: Bento Box UI -->
     <section id="servicios" class="services section-padding">
         <div class="container">
             <div class="section-header reveal">
                 <h4 class="section-subtitle">Especialidad Operativa</h4>
                 <h2 class="section-title">Soluciones Constructivas Integrales</h2>
             </div>
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-building"></i></div>
-                    <h3>Obra Civil</h3>
-                    <p>Construcción de vivienda, edificios, naves industriales, urbanización, infraestructura y
-                        dirección de obra.</p>
+
+            <div class="bento-grid reveal">
+                <!-- Obra Civil -->
+                <div class="bento-card item-obra">
+                    <img src="./assets/proyecto_portafolio_cgr1.png" alt="Obra Civil">
+                    <div class="bento-overlay">
+                        <div class="bento-content">
+                            <div class="bento-icon"><i class="fas fa-building"></i></div>
+                            <h3>Obra Civil</h3>
+                            <p>Construcción de vivienda, edificios, naves industriales, urbanización, infraestructura y
+                                dirección de obra.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-tools"></i></div>
-                    <h3>Remodelaciones</h3>
-                    <p>Adecuación de espacios, locales comerciales, restaurantes, oficinas y modernización de imagen
-                        arquitectónica.</p>
+
+                <!-- Remodelaciones -->
+                <div class="bento-card item-remodelacion">
+                    <img src="./assets/proyecto_portafolio_cgr2.jpeg" alt="Remodelaciones">
+                    <div class="bento-overlay">
+                        <div class="bento-content">
+                            <div class="bento-icon"><i class="fas fa-tools"></i></div>
+                            <h3>Remodelaciones</h3>
+                            <p>Adecuación de espacios, locales comerciales, restaurantes, oficinas y modernización de
+                                imagen arquitectónica.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-home"></i></div>
-                    <h3>Mantenimiento Residencial</h3>
-                    <p>Impermeabilización, pintura, instalaciones eléctricas/hidráulicas, carpintería, herrería y
-                        jardinería.</p>
+
+                <!-- Mantenimiento Residencial -->
+                <div class="bento-card item-residencial">
+                    <img src="./assets/proyecto_portafolio_cgr3.jpeg" alt="Mantenimiento Residencial">
+                    <div class="bento-overlay">
+                        <div class="bento-content">
+                            <div class="bento-icon"><i class="fas fa-home"></i></div>
+                            <h3>Mantenimiento Residencial</h3>
+                            <p>Impermeabilización, pintura, instalaciones eléctricas e hidráulicas, carpintería,
+                                herrería y jardinería.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="service-card reveal">
-                    <div class="icon-box"><i class="fas fa-city"></i></div>
-                    <h3>Mantenimiento Comercial</h3>
-                    <p>Atención a centros comerciales, oficinas, escuelas y naves industriales con servicios preventivos
-                        y correctivos.</p>
+
+                <!-- Mantenimiento Comercial -->
+                <div class="bento-card item-comercial">
+                    <img src="./assets/proyecto_portafolio_cgr4.jpeg" alt="Mantenimiento Comercial">
+                    <div class="bento-overlay">
+                        <div class="bento-content">
+                            <div class="bento-icon"><i class="fas fa-city"></i></div>
+                            <h3>Mantenimiento Comercial</h3>
+                            <p>Atención a centros comerciales, oficinas, escuelas y naves industriales con servicios
+                                preventivos y correctivos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maquinaria -->
+                <div class="bento-card item-maquinaria">
+                    <img src="./assets/proyecto_portafolio_cgr5.jpeg" alt="Renta de Maquinaria">
+                    <div class="bento-overlay">
+                        <div class="bento-content">
+                            <div class="bento-icon"><i class="fas fa-industry"></i></div>
+                            <h3>Renta de Maquinaria</h3>
+                            <p>Renta de andamios, vibradores de concreto, bailarinas y generadores para que tu obra
+                                nunca se detenga.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -180,24 +333,21 @@
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item reveal" data-category="obra">
-                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80"
-                        alt="Estructura">
+                    <img src="./assets/obra_cgr.png" alt="Estructura">
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus"></i>
                         <span>Edificios y Naves</span>
                     </div>
                 </div>
                 <div class="gallery-item reveal" data-category="remodelacion">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
-                        alt="Interior">
+                    <img src="./assets/remodelacion_cgr.jpeg" alt="Interior">
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus"></i>
                         <span>Adecuación Comercial</span>
                     </div>
                 </div>
                 <div class="gallery-item reveal" data-category="mantenimiento">
-                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
-                        alt="Acabados">
+                    <img src="./assets/mantenimiento_cgr.jpeg" alt="Acabados">
                     <div class="gallery-overlay">
                         <i class="fas fa-search-plus"></i>
                         <span>Mantenimiento Residencial</span>
@@ -271,80 +421,71 @@
                             instalaciones.</p>
                     </div>
                 </div>
+                <div class="faq-item">
+                    <button class="faq-question">¿Cuál es el diferenciador de Grupo CGR? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">
+                        <p>Nuestro diferenciador no radica únicamente en lo que construimos, sino en cómo concebimos,
+                            gestionamos y ejecutamos cada proyecto. En GRUPO CGR no vendemos mano de obra; ofrecemos
+                            criterio técnico, soluciones y certeza en cada intervención.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Cotización Form -->
+    <!-- Cotización y Contacto Directo -->
     <section id="cotizacion" class="quote section-padding">
         <div class="container quote-container reveal">
             <div class="quote-info">
                 <h2>Hagamos realidad tu visión</h2>
-                <p>Déjanos tus datos. Nuestro equipo analizará tu solicitud y se pondrá en contacto contigo para agendar
-                    una visita técnica gratuita.</p>
+                <p>Contáctanos por nuestros canales oficiales o envíanos un mensaje directo por WhatsApp para agendar tu
+                    visita técnica gratuita.</p>
                 <div class="contact-cards">
-                    <!-- Tarjeta de WhatsApp -->
-                    <a href="https://wa.me/522216559132" target="_blank" class="c-card">
+                    <a href="https://wa.me/522216559132" target="_blank" rel="noopener noreferrer" class="c-card">
                         <i class="fab fa-whatsapp"></i>
                         <div><span>Asesoría Directa (WhatsApp)</span><strong>22 1655 9132</strong></div>
                     </a>
-
-                    <!-- Tarjeta de Instagram -->
-                    <a href="https://www.instagram.com/constructora.cgr" target="_blank" class="c-card">
+                    <a href="https://www.instagram.com/constructora.cgr" target="_blank" rel="noopener noreferrer"
+                        class="c-card">
                         <i class="fab fa-instagram"></i>
                         <div><span>Síguenos en Instagram</span><strong>@constructora.cgr</strong></div>
                     </a>
-
-                    <!-- Tarjeta de Facebook -->
                     <a href="https://www.facebook.com/search/top?q=Constructora%20Grupo%20CGR" target="_blank"
-                        class="c-card">
+                        rel="noopener noreferrer" class="c-card">
                         <i class="fab fa-facebook"></i>
                         <div><span>Síguenos en Facebook</span><strong>Constructora Grupo CGR</strong></div>
                     </a>
-
-                    <!-- Tarjeta de TikTok -->
-                    <a href="https://www.tiktok.com/@constructora.cgr" target="_blank" class="c-card">
+                    <a href="https://www.tiktok.com/@constructora.cgr" target="_blank" rel="noopener noreferrer"
+                        class="c-card">
                         <i class="fab fa-tiktok"></i>
                         <div><span>Síguenos en TikTok</span><strong>@constructora.cgr</strong></div>
                     </a>
-
-                    <!-- Tarjeta de Correo (Abre la app de correo por defecto) -->
                     <a href="mailto:grupocgr_cc@hotmail.com" class="c-card">
                         <i class="fas fa-envelope"></i>
                         <div><span>Nuestro Correo</span><strong>grupocgr_cc@hotmail.com</strong></div>
                     </a>
                 </div>
             </div>
-            <form class="quote-form" id="form-cotizacion">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="nombre">Nombre Completo</label>
-                        <input type="text" id="nombre" placeholder="Ingresa tu nombre..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="telefono">Teléfono de Contacto</label>
-                        <input type="tel" id="telefono" placeholder="A 10 dígitos..." required>
-                    </div>
+
+            <!-- Llamado a la Acción Directo a WhatsApp -->
+            <div class="whatsapp-cta-card" style="background-image: url(./assets/llamada_accion_cgr.jpeg);">
+                <div class="whatsapp-cta-overlay">
+                    <span class="cta-tag"><i class="fas fa-bolt"></i> Respuesta Inmediata</span>
+                    <h3>¿Listo para iniciar tu proyecto?</h3>
+                    <p>Escríbenos directamente por WhatsApp. Un ingeniero de <strong>Grupo CGR</strong> atenderá tu
+                        consulta y agendará tu visita técnica sin costo.</p>
+
+                    <a href="https://wa.me/522216559132?text=Hola%20Grupo%20CGR%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20y%20una%20cotizaci%C3%B3n%20sin%20costo%20para%20un%20proyecto."
+                        target="_blank" rel="noopener noreferrer" class="btn-whatsapp-giant" id="btn-whatsapp-cta">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="btn-wa-text">
+                            <span>Cotizar por WhatsApp</span>
+                            <small>Atención directa • 22 1655 9132</small>
+                        </div>
+                    </a>
                 </div>
-                <div class="form-group">
-                    <label for="servicio">Servicio de Interés</label>
-                    <select id="servicio" required>
-                        <option value="" disabled selected>Selecciona un área de servicio...</option>
-                        <option value="Obra Civil">Obra Civil / Edificación</option>
-                        <option value="Remodelación">Remodelaciones / Adecuaciones</option>
-                        <option value="Mantenimiento Residencial">Mantenimiento Residencial</option>
-                        <option value="Mantenimiento Comercial">Mantenimiento Comercial</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="mensaje">Detalles del Proyecto</label>
-                    <textarea id="mensaje" rows="4"
-                        placeholder="Describe brevemente el tipo de obra, ubicación o dudas generales..."
-                        required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary btn-block">Enviar Solicitud <i
-                        class="fas fa-paper-plane"></i></button>
-            </form>
+            </div>
         </div>
     </section>
 
@@ -361,11 +502,11 @@
                 <p>Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados y mantenimiento
                     con atención personalizada.</p>
                 <div class="social-icons">
-                    <a href="https://www.facebook.com/profile.php?id=61583666262132" aria-label="Facebook"><i
-                            class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/constructora.cgr?fbclid=IwY2xjawVW6dBleHRuA2FlbQIxMABwZG9mAWJyaWQRMVUwZ0Q2cWNMWEZrTmJDbGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf7bJI6s70PNrSeuENiq2QVKSAzBUtjEKOkRExVrSTdNtsPS1u3nWBXOYEX1M_aem_SfaN_Km7H5z5SYl_HI5D3g"
+                    <a href="https://www.facebook.com/profile.php?id=61583666262132" target="_blank"
+                        rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/constructora.cgr" target="_blank" rel="noopener noreferrer"
                         aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@constructora.cgr?_r=1&_t=ZS-99CDimFGxLZ&fbclid=IwY2xjawVW6g5leHRuA2FlbQIxMABwZG9mAWJyaWQRMVUwZ0Q2cWNMWEZrTmJDbGtzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfDbqRZ1eZvRgny_1MZ6-tqn4WSsF7Qq5AKdKkrdmXCWMYazfwIB5A7kRaJjM_aem_HyszeHXNmm2D5f1F1jSy3A"
+                    <a href="https://www.tiktok.com/@constructora.cgr" target="_blank" rel="noopener noreferrer"
                         aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                     <a href="mailto:grupocgr_cc@hotmail.com" aria-label="Correo Electrónico"><i
                             class="fas fa-envelope"></i></a>

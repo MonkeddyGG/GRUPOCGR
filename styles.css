@@ -233,60 +233,89 @@ ul {
     transform: scale(1.1);
 }
 
-.header.scrolled .theme-toggle {
-    color: var(--secondary);
-}
-
+/* =========================================
+   BOTONES Y ENLACES DE ACCIÓN
+========================================= */
 .btn {
     padding: 12px 28px;
     border-radius: 6px;
     font-weight: 400;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     cursor: pointer;
     border: none;
-    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s, color 0.4s;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s, color 0.4s, box-shadow 0.4s;
     font-size: 0.95rem;
     font-family: 'Lato', sans-serif;
     text-align: center;
-    justify-content: center;
 }
 
 .btn-primary {
-    background: var(--accent);
-    color: #fff;
+    background-color: var(--accent);
+    color: #ffffff;
 }
 
 .btn-primary:hover {
-    background: var(--accent-hover);
+    background-color: var(--accent-hover);
     box-shadow: var(--shadow-hover);
 }
 
-.btn-outline {
-    background: transparent;
-    border: 1px solid #fff;
-    color: #fff;
-}
-
-.btn-outline:hover {
-    background: #fff;
-    color: var(--primary);
-}
-
+/* Botón caja naranja "Cotizar Gratis" en el menú */
+.nav-menu .btn-header,
 .btn-header {
     background-color: var(--accent);
     color: #ffffff !important;
     padding: 10px 24px;
     border-radius: 6px;
     font-weight: 500;
-    box-shadow: 0 4px 15px rgba(241, 105, 37, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(241, 105, 37, 0.35);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
+.nav-menu .btn-header:hover,
 .btn-header:hover {
     background-color: var(--accent-hover);
-    box-shadow: var(--shadow-hover);
     color: #ffffff !important;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+
+/* Enlace secundario sin bordes ("Ver Portafolio" en el Hero) */
+.hero-buttons .btn-outline {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.88);
+    padding: 10px 6px;
+    border-radius: 0;
+    position: relative;
+}
+
+.hero-buttons .btn-outline::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    right: 6px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.hero-buttons .btn-outline:hover {
+    background: transparent;
+    color: #ffffff;
+}
+
+.hero-buttons .btn-outline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
 .hamburger {
@@ -707,7 +736,7 @@ ul {
 }
 
 /* =========================================
-   SERVICIOS BENTO BOX UI (Celular y PC)
+   SERVICIOS BENTO BOX UI (Celular y PC - 6 Tarjetas)
 ========================================= */
 .services {
     background: var(--bg-main);
@@ -720,7 +749,6 @@ ul {
     grid-auto-rows: 210px;
 }
 
-/* Asignación asimétrica en Celular */
 .item-obra {
     grid-column: span 2;
     grid-row: span 1;
@@ -742,11 +770,15 @@ ul {
 }
 
 .item-maquinaria {
-    grid-column: span 2;
+    grid-column: span 1;
     grid-row: span 1;
 }
 
-/* Asignación en PC/Tablet */
+.item-modelado3d {
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
 @media (min-width: 768px) {
     .bento-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -770,11 +802,16 @@ ul {
     }
 
     .item-comercial {
-        grid-column: span 2;
+        grid-column: span 1;
         grid-row: span 1;
     }
 
     .item-maquinaria {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .item-modelado3d {
         grid-column: span 1;
         grid-row: span 1;
     }
@@ -896,26 +933,31 @@ ul {
 }
 
 /* =========================================
-   GALERÍA CON FILTROS
+   PORTAFOLIO POR PROYECTOS (MULTI-IMAGEN)
 ========================================= */
+.gallery {
+    background: var(--bg-alt);
+}
+
 .filter-buttons {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
     flex-wrap: wrap;
 }
 
 .filter-btn {
-    padding: 8px 22px;
+    padding: 9px 22px;
     border-radius: 30px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     color: var(--text-main);
     cursor: pointer;
-    font-weight: 300;
+    font-weight: 400;
     transition: var(--transition);
     font-size: 0.95rem;
+    font-family: 'Lato', sans-serif;
 }
 
 .filter-btn.active,
@@ -925,69 +967,291 @@ ul {
     border-color: var(--primary);
 }
 
-.gallery-grid {
+.projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
 }
 
-.gallery-item {
-    height: 300px;
-    border-radius: 12px;
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.project-card {
+    background: var(--card-bg);
+    border-radius: 18px;
     overflow: hidden;
-    position: relative;
-    cursor: pointer;
     box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease, border-color 0.4s ease;
 }
 
-.gallery-item img {
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+}
+
+.project-media {
+    display: grid;
+    gap: 4px;
+    height: 310px;
+    background: var(--border-color);
+}
+
+.project-media.count-2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr;
+}
+
+.project-media.count-3 {
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.project-media.count-3 .media-thumb:first-child {
+    grid-row: span 2;
+}
+
+.project-media.count-4 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.media-thumb {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.media-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.gallery-overlay {
+.media-thumb::after {
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(11, 32, 56, 0.95), rgba(11, 32, 56, 0.4));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    background: rgba(10, 25, 47, 0.35);
     opacity: 0;
-    transition: var(--transition);
-    color: #fff;
-    text-align: center;
+    transition: opacity 0.3s ease;
 }
 
-.gallery-overlay i {
-    font-size: 2.5rem;
-    color: var(--accent);
-    margin-bottom: 15px;
-    transform: translateY(20px);
-    transition: 0.4s;
+.media-thumb:hover img {
+    transform: scale(1.08);
 }
 
-.gallery-overlay span {
-    font-family: 'Raleway', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 400;
-    transform: translateY(20px);
-    transition: 0.4s;
-}
-
-.gallery-item:hover img {
-    transform: scale(1.1);
-}
-
-.gallery-item:hover .gallery-overlay {
+.media-thumb:hover::after {
     opacity: 1;
 }
 
-.gallery-item:hover .gallery-overlay i,
-.gallery-item:hover .gallery-overlay span {
-    transform: translateY(0);
+.zoom-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(10, 25, 47, 0.78);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    z-index: 2;
+    opacity: 0.85;
+    backdrop-filter: blur(4px);
+    transition: background 0.3s, transform 0.3s;
+}
+
+.media-thumb:hover .zoom-badge {
+    background: var(--accent);
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.project-info {
+    padding: 26px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.project-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent);
+    font-weight: 500;
+    background: rgba(241, 105, 37, 0.1);
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.photo-count {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.project-info h3 {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--secondary);
+    line-height: 1.3;
+}
+
+.project-info p {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+/* =========================================
+   LIGHTBOX MODAL (VISOR DE PROYECTOS)
+========================================= */
+.lightbox-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 16, 27, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    padding: 20px;
+}
+
+.lightbox-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    max-width: 960px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-height: 72vh;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+}
+
+.lightbox-details {
+    margin-top: 18px;
+    color: #fff;
+}
+
+.lightbox-details h4 {
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.lightbox-details p {
+    color: #e2e8f0;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.lightbox-details span {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    z-index: 3005;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.lightbox-close {
+    top: 24px;
+    right: 24px;
+}
+
+.lightbox-prev {
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 600px) {
+    .project-media {
+        height: 240px;
+    }
+
+    .project-info {
+        padding: 20px;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
 }
 
 /* =========================================
@@ -1080,7 +1344,7 @@ ul {
    FAQ ACORDEÓN
 ========================================= */
 .faq {
-    background: var(--bg-alt);
+    background: var(--bg-main);
 }
 
 .faq-container {
@@ -1152,11 +1416,15 @@ ul {
 /* =========================================
    COTIZACIÓN & CTA GIGANTE DE WHATSAPP
 ========================================= */
+.quote {
+    background: var(--bg-alt);
+}
+
 .quote-container {
     display: grid;
     grid-template-columns: 0.85fr 1fr;
     gap: 50px;
-    align-items: strecht;
+    align-items: stretch;
 }
 
 .quote-info h2 {
@@ -1420,6 +1688,22 @@ ul {
     color: var(--accent);
 }
 
+.footer-legal-btn {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.3s;
+}
+
+.footer-legal-btn:hover {
+    color: var(--accent);
+}
+
 .footer-contact p {
     display: flex;
     align-items: center;
@@ -1438,6 +1722,223 @@ ul {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding-top: 25px;
     font-size: 0.85rem;
+}
+
+/* =========================================
+   BANNER DE COOKIES & MODAL AVISO DE PRIVACIDAD
+========================================= */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    border-radius: 16px;
+    padding: 20px 26px;
+    z-index: 2500;
+    animation: slideUpBanner 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cookie-banner[hidden] {
+    display: none;
+}
+
+@keyframes slideUpBanner {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cookie-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.cookie-text h4 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cookie-text h4 i {
+    color: var(--accent);
+}
+
+.cookie-text p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.inline-link {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
+}
+
+.cookie-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-cookie-reject {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 18px;
+    font-size: 0.88rem;
+}
+
+.btn-cookie-reject:hover {
+    border-color: var(--primary);
+    color: var(--secondary);
+}
+
+.btn-cookie-accept {
+    padding: 10px 22px;
+    font-size: 0.88rem;
+}
+
+/* Modal Aviso de Privacidad */
+.legal-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 16, 27, 0.85);
+    backdrop-filter: blur(6px);
+    z-index: 3200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.legal-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.legal-modal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.legal-modal-header {
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.legal-modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legal-modal-header h3 i {
+    color: var(--accent);
+}
+
+.legal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.legal-close:hover {
+    color: var(--accent);
+}
+
+.legal-modal-body {
+    padding: 24px 26px;
+    overflow-y: auto;
+    font-size: 0.94rem;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.legal-modal-body h4 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 18px 0 6px;
+    color: var(--secondary);
+}
+
+.legal-modal-body ul {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legal-modal-footer {
+    padding: 16px 26px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+    .cookie-banner {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 16px 18px;
+    }
+
+    .cookie-banner-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .cookie-actions {
+        width: 100%;
+    }
+
+    .cookie-actions .btn {
+        flex: 1;
+    }
 }
 
 /* =========================================

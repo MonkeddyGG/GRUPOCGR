@@ -736,53 +736,48 @@ ul {
 }
 
 /* =========================================
-   SERVICIOS BENTO BOX UI (Celular y PC - 6 Tarjetas)
+   SERVICIOS BENTO BOX UI (Responsivo - 6 Tarjetas)
 ========================================= */
 .services {
     background: var(--bg-main);
 }
 
+/* 1. Base Móvil (< 480px): 1 columna para evitar textos apretados */
 .bento-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 14px;
-    grid-auto-rows: 210px;
+    grid-auto-rows: minmax(200px, auto);
 }
 
-.item-obra {
-    grid-column: span 2;
-    grid-row: span 1;
-}
-
-.item-remodelacion {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
-.item-residencial {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
-.item-comercial {
-    grid-column: span 2;
-    grid-row: span 1;
-}
-
-.item-maquinaria {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
+.item-obra,
+.item-remodelacion,
+.item-residencial,
+.item-comercial,
+.item-maquinaria,
 .item-modelado3d {
     grid-column: span 1;
     grid-row: span 1;
 }
 
+/* 2. Móviles anchos y Tablets pequeñas (480px - 767px): 2 columnas */
+@media (min-width: 480px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: minmax(220px, auto);
+    }
+
+    .item-obra,
+    .item-comercial {
+        grid-column: span 2;
+    }
+}
+
+/* 3. Escritorio (>= 768px): Bento Grid de 3 columnas */
 @media (min-width: 768px) {
     .bento-grid {
         grid-template-columns: repeat(3, 1fr);
-        grid-auto-rows: 250px;
+        grid-auto-rows: 255px;
         gap: 20px;
     }
 
@@ -791,39 +786,26 @@ ul {
         grid-row: span 2;
     }
 
-    .item-remodelacion {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
-    .item-residencial {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
     .item-comercial {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
-    .item-maquinaria {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
-    .item-modelado3d {
         grid-column: span 1;
         grid-row: span 1;
     }
 }
 
+/* =========================================
+   TARJETA BASE Y EFECTOS
+========================================= */
 .bento-card {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
     cursor: pointer;
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 200px;
+    display: flex;
+    /* Asegura que el contenido estire la tarjeta si crece */
+    -webkit-tap-highlight-color: transparent;
 }
 
 .bento-card::before {
@@ -832,104 +814,141 @@ ul {
     inset: 0;
     z-index: 3;
     pointer-events: none;
-    background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.15), transparent 40%);
+    background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(255, 255, 255, 0.15),
+            transparent 40%);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s ease;
 }
 
-.bento-card:hover::before {
-    opacity: 1;
+@media (hover: hover) {
+    .bento-card:hover::before {
+        opacity: 1;
+    }
+
+    .bento-card:hover img {
+        transform: scale(1.05);
+    }
 }
 
 .bento-card img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
 }
 
-.bento-card:hover img {
-    transform: scale(1.05);
-}
-
+/* =========================================
+   OVERLAY Y CONTENIDO INTERNO
+========================================= */
 .bento-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(11, 20, 33, 0.95) 0%, rgba(11, 20, 33, 0.4) 45%, transparent 100%);
+    position: relative;
+    /* Relativo para permitir expansión natural sin recortes */
+    width: 100%;
+    min-height: 100%;
+    background: linear-gradient(to top,
+            rgba(11, 20, 33, 0.96) 0%,
+            rgba(11, 20, 33, 0.55) 55%,
+            rgba(11, 20, 33, 0.15) 100%);
     display: flex;
-    align-items: flex-end;
-    padding: 20px;
-    transition: background 0.6s ease;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+    transition: background 0.5s ease;
     z-index: 2;
 }
 
 @media (min-width: 768px) {
     .bento-overlay {
-        padding: 28px;
+        padding: 26px;
     }
 }
 
 .bento-content {
     width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .bento-icon {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     color: var(--accent);
     margin-bottom: 10px;
     display: inline-flex;
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     align-items: center;
     justify-content: center;
     border-radius: 10px;
+    flex-shrink: 0;
+    transition: all 0.35s ease;
 }
 
 .bento-content h3 {
     color: #fff;
-    font-size: 1.15rem;
-    font-weight: 500;
-    margin-bottom: 0;
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    font-weight: 600;
+    margin: 0;
     line-height: 1.25;
-    transition: color 0.4s ease;
-}
-
-@media (min-width: 768px) {
-    .bento-content h3 {
-        font-size: 1.35rem;
-    }
+    word-wrap: break-word;
+    transition: color 0.35s ease;
 }
 
 .bento-content p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: clamp(0.85rem, 1.8vw, 0.92rem);
     line-height: 1.45;
-    margin-top: 0;
+    margin: 0;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transition:
+        max-height 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.35s ease,
+        margin-top 0.35s ease;
 }
 
+/* =========================================
+   ESTADO EXPANDIDO (AL PULSAR / CLIC)
+========================================= */
 .bento-card.expanded img {
-    transform: scale(1.15);
+    transform: scale(1.12);
 }
 
 .bento-card.expanded .bento-overlay {
-    background: linear-gradient(to top, rgba(11, 20, 33, 0.98) 0%, rgba(11, 20, 33, 0.82) 100%);
+    background: linear-gradient(to top,
+            rgba(11, 20, 33, 0.98) 0%,
+            rgba(11, 20, 33, 0.88) 100%);
+    justify-content: center;
+    /* Centra verticalmente el texto al abrirse */
 }
 
-.bento-card.expanded .bento-content p {
-    max-height: 160px;
-    opacity: 1;
-    margin-top: 12px;
+/* Oculta suavemente el ícono al abrirse para liberar espacio en tarjetas compactas */
+.bento-card.expanded .bento-icon {
+    opacity: 0;
+    height: 0;
+    width: 0;
+    margin-bottom: 0;
+    border: none;
+    overflow: hidden;
 }
 
 .bento-card.expanded .bento-content h3 {
     color: var(--accent);
+}
+
+.bento-card.expanded .bento-content p {
+    max-height: 260px;
+    /* Espacio amplio para evitar cortes de texto */
+    opacity: 1;
+    margin-top: 10px;
 }
 
 /* =========================================
@@ -1003,6 +1022,40 @@ ul {
     background: var(--border-color);
 }
 
+/* =========================================
+   AJUSTE VERTICAL EXCLUSIVO: REMODELACIONES
+========================================= */
+/* Aumenta la altura del contenedor para que cada cuadro de la cuadrícula
+   pase de verse rectangular/horizontal a vertical/retrato */
+.project-card[data-category*="remodelacion" i] .project-media,
+.project-card.remodelacion .project-media,
+.project-card.remodelaciones .project-media {
+    height: 440px;
+}
+
+@media (max-width: 768px) {
+
+    /* En celular: al ser más angosto el ancho de pantalla, 480px - 520px
+       hace que el grid 2x2 muestre 4 fotos claramente verticales (aspecto ~3:4) */
+    .project-card[data-category*="remodelacion" i] .project-media.count-4,
+    .project-card.remodelacion .project-media.count-4,
+    .project-card.remodelaciones .project-media.count-4 {
+        height: 500px;
+    }
+
+    .project-card[data-category*="remodelacion" i] .project-media.count-2,
+    .project-card.remodelacion .project-media.count-2,
+    .project-card.remodelaciones .project-media.count-2 {
+        height: 340px;
+    }
+
+    .project-card[data-category*="remodelacion" i] .project-media.count-3,
+    .project-card.remodelacion .project-media.count-3,
+    .project-card.remodelaciones .project-media.count-3 {
+        height: 460px;
+    }
+}
+
 .project-media.count-2 {
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: 1fr;
@@ -1034,6 +1087,7 @@ ul {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }

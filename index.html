@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="es-MX">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,10 +9,11 @@
     <meta name="keywords"
         content="constructora en Puebla, obra civil Puebla, remodelaciones Puebla, mantenimiento residencial y comercial, modelado 3D arquitectónico, renta de maquinaria construcción Puebla, Grupo CGR">
     <meta name="author" content="GRUPO CGR Construcciones Civiles">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="theme-color" content="#17365A">
-    <!-- Cuando migren a su dominio definitivo, actualiza esta URL canonical -->
-    <link rel="canonical" href="https://grupocgr.vercel.app/">
+    <link rel="canonical" href="https://grupocgr.com.mx/">
+    <link rel="icon" type="image/webp" href="./assets/logogrupocgr.webp">
+    <link rel="apple-touch-icon" href="./assets/og-logo-cgr.jpeg">
 
     <!-- Geolocalización Local SEO -->
     <meta name="geo.region" content="MX-PUE">
@@ -28,49 +26,83 @@
     <meta property="og:title" content="GRUPO CGR | Constructora en Puebla – Obra Civil y Remodelación">
     <meta property="og:description"
         content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados, modelado 3D y mantenimiento con supervisión directa y cotización gratuita.">
-    <meta property="og:url" content="https://grupocgr.vercel.app/">
-    <meta property="og:image" content="https://grupocgr.vercel.app/assets/og-logo-cgr.jpeg">
+    <meta property="og:url" content="https://grupocgr.com.mx/">
+    <meta property="og:image" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
+    <meta property="og:image:secure_url" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="GRUPO CGR Construcciones Civiles en Puebla">
 
     <!-- Respaldo para X (Twitter) y otras apps -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GRUPO CGR | Constructora en Puebla – Obra Civil y Remodelación">
     <meta name="twitter:description"
         content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados, modelado 3D y mantenimiento con atención personalizada.">
-    <meta name="twitter:image" content="https://grupocgr.vercel.app/assets/og-logo-cgr.jpeg">
+    <meta name="twitter:image" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
 
-    <!-- Datos Estructurados Schema.org (SEO Local + Preguntas Frecuentes) -->
+    <!-- Datos Estructurados Schema.org (SEO Local + Servicios + Preguntas Frecuentes) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "GeneralContractor",
+          "@id": "https://grupocgr.com.mx/#organization",
           "name": "GRUPO CGR Construcciones Civiles",
+          "alternateName": "Constructora Grupo CGR",
           "description": "Empresa constructora en Puebla especializada en obra civil, remodelaciones residenciales y comerciales, mantenimiento preventivo y correctivo, modelado 3D y renta de maquinaria.",
-          "url": "https://grupocgr.vercel.app/",
-          "logo": "https://grupocgr.vercel.app/assets/logogrupocgr.webp",
-          "image": "https://grupocgr.vercel.app/assets/og-logo-cgr.jpeg",
+          "url": "https://grupocgr.com.mx/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://grupocgr.com.mx/assets/logogrupocgr.webp"
+          },
+          "image": "https://grupocgr.com.mx/assets/og-logo-cgr.jpeg",
           "telephone": "+52-221-655-9132",
           "email": "grupocgr_cc@hotmail.com",
           "priceRange": "$$",
-          "areaServed": {
-            "@type": "State",
-            "name": "Puebla"
-          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Puebla de Zaragoza"
+            },
+            {
+              "@type": "State",
+              "name": "Puebla"
+            }
+          ],
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Puebla",
             "addressRegion": "PUE",
             "addressCountry": "MX"
           },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servicios de Construcción y Mantenimiento",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Obra Civil y Estructuras en Puebla" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Remodelación Residencial y Comercial" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mantenimiento Preventivo y Correctivo" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Modelado 3D y Renders Arquitectónicos" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renta de Maquinaria para Construcción" } }
+            ]
+          },
           "sameAs": [
             "https://www.instagram.com/constructora.cgr",
             "https://www.facebook.com/profile.php?id=61583666262132",
             "https://www.tiktok.com/@constructora.cgr"
           ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://grupocgr.com.mx/#website",
+          "url": "https://grupocgr.com.mx/",
+          "name": "GRUPO CGR Construcciones Civiles",
+          "publisher": {
+            "@id": "https://grupocgr.com.mx/#organization"
+          },
+          "inLanguage": "es-MX"
         },
         {
           "@type": "FAQPage",

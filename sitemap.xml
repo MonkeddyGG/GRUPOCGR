@@ -2,24 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://grupocgr.com.mx/</loc>
+    <loc>https://www.grupocgr.com.mx/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://grupocgr.com.mx/assets/og-logo-cgr.jpeg</image:loc>
+      <image:loc>https://www.grupocgr.com.mx/assets/og-logo-cgr.jpeg</image:loc>
       <image:title>GRUPO CGR Construcciones Civiles en Puebla</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://grupocgr.com.mx/assets/proyecto_portafolio_cgr1.png</image:loc>
+      <image:loc>https://www.grupocgr.com.mx/assets/proyecto_portafolio_cgr1.png</image:loc>
       <image:title>Obra Civil y Estructuras en Puebla - Grupo CGR</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://grupocgr.com.mx/assets/remodelacion_cgr.jpeg</image:loc>
+      <image:loc>https://www.grupocgr.com.mx/assets/remodelacion_cgr.jpeg</image:loc>
       <image:title>Remodelaciones Comerciales y Residenciales en Puebla - Grupo CGR</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://grupocgr.com.mx/assets/proyecto_portafolio_cgr9.jpeg</image:loc>
+      <image:loc>https://www.grupocgr.com.mx/assets/proyecto_portafolio_cgr9.jpeg</image:loc>
       <image:title>Modelado 3D y Renders Arquitectónicos en Puebla - Grupo CGR</image:title>
     </image:image>
   </url>

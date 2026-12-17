@@ -462,12 +462,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ===================================================
-14. GESTIÓN DE COOKIES, AVISO DE PRIVACIDAD Y ANALÍTICA (GA4 / ADS)
-    =================================================== */
+   14. GESTIÓN DE COOKIES, AVISO DE PRIVACIDAD Y ANALÍTICA (GTM / GA4)
+       =================================================== */
     const COOKIE_KEY = 'cgr_cookie_consent';
-    // Reemplaza estos IDs cuando actives Google Analytics 4 y Google Ads en tu dominio .com.mx
-    const GA4_MEASUREMENT_ID = 'G-XXXXXXXXXX';
-    const GOOGLE_ADS_ID = 'AW-XXXXXXXXXX';
 
     const cookieBanner = document.getElementById('cookie-banner');
     const cookieAcceptBtn = document.getElementById('cookie-accept');
@@ -480,59 +477,63 @@ document.addEventListener('DOMContentLoaded', () => {
     const closePrivacyModal = document.getElementById('close-privacy-modal');
     const acceptPrivacyBtn = document.getElementById('accept-privacy-btn');
 
-    let analyticsLoaded = false;
-
-    function initAnalytics() {
-        if (analyticsLoaded) return;
-        if (!GA4_MEASUREMENT_ID || GA4_MEASUREMENT_ID === 'G-XXXXXXXXXX') return;
-
-        analyticsLoaded = true;
-        const gtagScript = document.createElement('script');
-        gtagScript.async = true;
-        gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
-        document.head.appendChild(gtagScript);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { window.dataLayer.push(arguments); }
-        window.gtag = gtag;
-
-        gtag('js', new Date());
-        gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
-
-        if (GOOGLE_ADS_ID && GOOGLE_ADS_ID !== 'AW-XXXXXXXXXX') {
-            gtag('config', GOOGLE_ADS_ID);
+    // Helper seguro para enviar eventos a la etiqueta de Google (GTM-TNDSCKMC)
+    function trackEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params);
+        } else {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: eventName, ...params });
         }
     }
 
-    // Rastreo de conversiones en botones de WhatsApp (para medir leads orgánicos vs Ads)
+    // 1) Rastreo de conversiones en botones de WhatsApp (evento estándar GA4)
     const whatsappButtons = document.querySelectorAll('.track-whatsapp');
     whatsappButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             const source = btn.getAttribute('data-source') || 'general';
-            if (typeof window.gtag === 'function') {
-                window.gtag('event', 'generate_lead', {
-                    event_category: 'Contacto',
-                    event_label: `WhatsApp_${source}`,
-                    value: 1
-                });
-            }
+            trackEvent('generate_lead', {
+                event_category: 'Contacto',
+                event_label: `WhatsApp_${source}`,
+                value: 1
+            });
         });
     });
 
+    // 2) Rastreo de clics a correo electrónico
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+        link.addEventListener('click', () => {
+            trackEvent('contact_email', {
+                event_category: 'Contacto',
+                event_label: 'Correo_GrupoCGR',
+                value: 1
+            });
+        });
+    });
+
+    // 3) Rastreo de qué filtros de proyectos interesan más
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter') || 'all';
+            trackEvent('select_content', {
+                content_type: 'portafolio_filtro',
+                item_id: filter
+            });
+        });
+    });
+
+    // Banner de consentimiento de cookies
     const savedConsent = localStorage.getItem(COOKIE_KEY);
     if (!savedConsent && cookieBanner) {
         setTimeout(() => {
             cookieBanner.hidden = false;
         }, 800);
-    } else if (savedConsent === 'accepted') {
-        initAnalytics();
     }
 
     if (cookieAcceptBtn) {
         cookieAcceptBtn.addEventListener('click', () => {
             localStorage.setItem(COOKIE_KEY, 'accepted');
             if (cookieBanner) cookieBanner.hidden = true;
-            initAnalytics();
         });
     }
 

@@ -1,4 +1,15 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
 <head>
+    <!-- Google tag (gtag.js) - GTM-TNDSCKMC -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TNDSCKMC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GRUPO CGR | Constructora en Puebla – Obra Civil, Remodelación y Modelado 3D</title>
@@ -9,15 +20,22 @@
     <meta name="keywords"
         content="constructora en Puebla, obra civil Puebla, remodelaciones Puebla, mantenimiento residencial y comercial, modelado 3D arquitectónico, renta de maquinaria construcción Puebla, Grupo CGR">
     <meta name="author" content="GRUPO CGR Construcciones Civiles">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#17365A">
-    <link rel="canonical" href="https://grupocgr.com.mx/">
+    <meta name="format-detection" content="telephone=yes">
+    <link rel="canonical" href="https://www.grupocgr.com.mx/">
+    <link rel="alternate" hreflang="es-MX" href="https://www.grupocgr.com.mx/">
+    <link rel="alternate" hreflang="x-default" href="https://www.grupocgr.com.mx/">
     <link rel="icon" type="image/webp" href="./assets/logogrupocgr.webp">
     <link rel="apple-touch-icon" href="./assets/og-logo-cgr.jpeg">
+    <link rel="preload" as="image" href="./assets/proyecto-background1.jpg">
 
     <!-- Geolocalización Local SEO -->
     <meta name="geo.region" content="MX-PUE">
-    <meta name="geo.placename" content="Puebla">
+    <meta name="geo.placename" content="Puebla de Zaragoza, Puebla">
+    <meta name="geo.position" content="19.0414;-98.2063">
+    <meta name="ICBM" content="19.0414, -98.2063">
 
     <!-- Vista previa en WhatsApp, Facebook, Instagram y redes -->
     <meta property="og:type" content="website">
@@ -26,9 +44,9 @@
     <meta property="og:title" content="GRUPO CGR | Constructora en Puebla – Obra Civil y Remodelación">
     <meta property="og:description"
         content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados, modelado 3D y mantenimiento con supervisión directa y cotización gratuita.">
-    <meta property="og:url" content="https://grupocgr.com.mx/">
-    <meta property="og:image" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
-    <meta property="og:image:secure_url" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
+    <meta property="og:url" content="https://www.grupocgr.com.mx/">
+    <meta property="og:image" content="https://www.grupocgr.com.mx/assets/og-logo-cgr.jpeg">
+    <meta property="og:image:secure_url" content="https://www.grupocgr.com.mx/assets/og-logo-cgr.jpeg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -39,7 +57,8 @@
     <meta name="twitter:title" content="GRUPO CGR | Constructora en Puebla – Obra Civil y Remodelación">
     <meta name="twitter:description"
         content="Construimos soluciones, creamos valor. Servicios integrales de obra civil, acabados, modelado 3D y mantenimiento con atención personalizada.">
-    <meta name="twitter:image" content="https://grupocgr.com.mx/assets/og-logo-cgr.jpeg">
+    <meta name="twitter:image" content="https://www.grupocgr.com.mx/assets/og-logo-cgr.jpeg">
+    <meta name="twitter:image:alt" content="GRUPO CGR Construcciones Civiles en Puebla">
 
     <!-- Datos Estructurados Schema.org (SEO Local + Servicios + Preguntas Frecuentes) -->
     <script type="application/ld+json">
@@ -48,34 +67,45 @@
       "@graph": [
         {
           "@type": "GeneralContractor",
-          "@id": "https://grupocgr.com.mx/#organization",
+          "@id": "https://www.grupocgr.com.mx/#organization",
           "name": "GRUPO CGR Construcciones Civiles",
           "alternateName": "Constructora Grupo CGR",
           "description": "Empresa constructora en Puebla especializada en obra civil, remodelaciones residenciales y comerciales, mantenimiento preventivo y correctivo, modelado 3D y renta de maquinaria.",
-          "url": "https://grupocgr.com.mx/",
+          "url": "https://www.grupocgr.com.mx/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://grupocgr.com.mx/assets/logogrupocgr.webp"
+            "url": "https://www.grupocgr.com.mx/assets/logogrupocgr.webp"
           },
-          "image": "https://grupocgr.com.mx/assets/og-logo-cgr.jpeg",
+          "image": "https://www.grupocgr.com.mx/assets/og-logo-cgr.jpeg",
           "telephone": "+52-221-655-9132",
           "email": "grupocgr_cc@hotmail.com",
           "priceRange": "$$",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 19.0414,
+            "longitude": -98.2063
+          },
           "areaServed": [
-            {
-              "@type": "City",
-              "name": "Puebla de Zaragoza"
-            },
-            {
-              "@type": "State",
-              "name": "Puebla"
-            }
+            { "@type": "City", "name": "Puebla de Zaragoza" },
+            { "@type": "City", "name": "San Andrés Cholula" },
+            { "@type": "City", "name": "San Pedro Cholula" },
+            { "@type": "City", "name": "Cuautlancingo" },
+            { "@type": "City", "name": "Amozoc" },
+            { "@type": "State", "name": "Puebla" },
+            { "@type": "State", "name": "Tlaxcala" }
           ],
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Puebla",
             "addressRegion": "PUE",
             "addressCountry": "MX"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+52-221-655-9132",
+            "contactType": "sales",
+            "areaServed": "MX",
+            "availableLanguage": "Spanish"
           },
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
@@ -96,11 +126,11 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://grupocgr.com.mx/#website",
-          "url": "https://grupocgr.com.mx/",
+          "@id": "https://www.grupocgr.com.mx/#website",
+          "url": "https://www.grupocgr.com.mx/",
           "name": "GRUPO CGR Construcciones Civiles",
           "publisher": {
-            "@id": "https://grupocgr.com.mx/#organization"
+            "@id": "https://www.grupocgr.com.mx/#organization"
           },
           "inLanguage": "es-MX"
         },
@@ -121,6 +151,22 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "No. Los trabajos son realizados y supervisados directamente por el equipo multidisciplinario de Grupo CGR para mantener el control de calidad y tiempos de entrega."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué tipo de clientes atienden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Atendemos clientes residenciales (propietarios y administradores) que requieren mantenimiento o construcción, así como negocios y empresas que necesitan adecuaciones en sus instalaciones."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuál es el diferenciador de Grupo CGR?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nuestro diferenciador no radica únicamente en lo que construimos, sino en cómo concebimos, gestionamos y ejecutamos cada proyecto. En GRUPO CGR no vendemos mano de obra; ofrecemos criterio técnico, soluciones y certeza en cada intervención."
               }
             }
           ]
